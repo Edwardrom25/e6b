@@ -1,0 +1,28 @@
+import math
+
+def e6b(wind_direction_deg, wind_velocity_kt, true_course_deg, true_airspeed_kt):
+    wind_direction_rad = math.radians(wind_direction_deg)
+    true_course_rad = math.radians(true_course_deg)
+
+    relative_wind_angle_rad = wind_direction_rad - true_course_rad
+
+    crosswind_component_kt = wind_velocity_kt * math.sin(relative_wind_angle_rad)
+    headwind_component_kt = wind_velocity_kt * math.cos(relative_wind_angle_rad)
+
+    wind_correction_angle_rad = math.asin(crosswind_component_kt / true_airspeed_kt)
+    wind_correction_angle_deg = math.degrees(wind_correction_angle_rad)
+
+    groundspeed_kt = true_airspeed_kt * math.cos(wind_correction_angle_rad) - headwind_component_kt
+
+    return wind_correction_angle_deg, groundspeed_kt
+
+if __name__ == "__main__":
+    wind_direction_deg = float(input("Wind direction (deg): "))
+    wind_velocity_kt = float(input("Wind velocity (kt): "))
+    true_course_deg = float(input("True course (deg): "))
+    true_airspeed_kt = float(input("True airspeed (kt): "))
+
+    wind_correction_angle_deg, groundspeed_kt = e6b(wind_direction_deg, wind_velocity_kt, true_course_deg, true_airspeed_kt)
+
+    print(f"\nWind Correction Angle (deg): {wind_correction_angle_deg:.0f}")
+    print(f"Groundspeed (kt): {groundspeed_kt:.0f}")
